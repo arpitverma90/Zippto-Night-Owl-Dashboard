@@ -2,7 +2,7 @@
 
 **Arpit Verma · India AI Open · Round 2 · Data Analyst**
 
-[Live Streamlit dashboard](https://zippto-night-owl-8w.adorablehill512.chatgpt.site/streamlit.html) · [Instant dashboard](https://zippto-night-owl-8w.adorablehill512.chatgpt.site/) · [Report](report/Zippto_Report.pdf) · [One-page CFO memo](report/Zippto_CFO_Memo.pdf) · [12 answers with SQL](results/answers.csv)
+[GitHub Pages dashboard](https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/) · [GitHub repository](https://github.com/arpitverma90/Zippto-Night-Owl-Dashboard) · [Report](report/Zippto_Report.pdf) · [One-page CFO memo](report/Zippto_CFO_Memo.pdf) · [12 answers with SQL](results/answers.csv)
 
 ## Decision
 
@@ -25,16 +25,9 @@ The waiver raised orders per assigned user by 14.855% (95% CI 10.09% to 19.83%).
 
 Open **Dashboard.html** for an interactive offline dashboard. The supplied ZIP also includes the raw data in `data/`, the exact v1.1 archive in `original_dataset/` and all 316,981 cleaned orders in `cleaned/delivered_orders.csv`. These local datasets and the DuckDB database are excluded from Git by default. A fresh GitHub clone can reproduce the data from the original URL. See [START_HERE.txt](START_HERE.txt) for Windows and GitHub steps.
 
-## Run the dashboard
+## View the dashboard
 
-The Streamlit app reads only the included aggregate extract. Use Python 3.12 from the repository root.
-
-```bash
-python -m pip install -r requirements.txt
-python -m streamlit run streamlit_app.py
-```
-
-The public Streamlit version runs the same Python app in the browser using [Stlite](https://github.com/whitphx/stlite). Its first load requires downloading the runtime. The instant HTML dashboard uses the same 405 aggregate selections. City, band, launch week and experiment group filters recalculate repeat within each selection. Choose Stores to inspect a city, or Hours to see placement times.
+The static dashboard is published at [GitHub Pages](https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/). It opens `Dashboard.html`, an interactive, dark-mode page with the aggregate data embedded. No Streamlit runtime or server is used. To preview it locally, open `Dashboard.html` in a browser. City, band, launch week and experiment group filters recalculate repeat within each selection. Choose Stores to inspect a city, or Hours to see placement times.
 
 ## Rebuild and verify
 
@@ -42,7 +35,6 @@ The public Streamlit version runs the same Python app in the browser using [Stli
 python -m pip install -r requirements-analysis.txt
 python build.py
 python scripts/verify.py
-python scripts/test_streamlit.py
 ```
 
 The build first uses the files in `data/`, then the bundled archive when needed. If neither is available, it downloads the [original v1.1 archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) and checks its SHA-256 digest. If offline, place the original archive at `source.zip` or extract it into `data/` first. Existing extracted files are used directly. Ignore raw files and the local DuckDB database in version control. The build regenerates SQL outputs, tests and dashboard data. The PDF files are the reviewed write-up for v1.1.
@@ -58,7 +50,7 @@ The build first uses the files in `data/`, then the bundled archive when needed.
 | [scripts/verify.py](scripts/verify.py) | Independent replay of all twelve answers in Pandas |
 | [results](results) | Aggregate output tables and diagnostics, including the exact SQL alongside each answer |
 | [report](report) | CFO memo and analysis, including AI judgement and validation on page 7 |
-| [streamlit_app.py](streamlit_app.py) | Dashboard entry point for Streamlit or Streamlit Community Cloud |
+| [Dashboard.html](Dashboard.html) | Standalone interactive dashboard published with GitHub Pages |
 
 ## Conventions and checks
 
@@ -71,4 +63,4 @@ The build first uses the files in `data/`, then the bundled archive when needed.
 
 ## Offline dashboard
 
-Run `python scripts/instant.py` after changing the dashboard template. Running `python build.py` already regenerates the standalone dashboard. Its charts, filters, exports and local report links work without internet. The Streamlit link in the header opens the public app. To serve Streamlit locally, use the command above.
+Run `python scripts/instant.py` after changing the dashboard template. Running `python build.py` already regenerates the standalone dashboard. Its charts, filters, exports and local report links work without internet. The GitHub Pages workflow deploys the static dashboard and its linked reports when changes are pushed to `main`.

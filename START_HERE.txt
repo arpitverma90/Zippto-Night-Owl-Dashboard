@@ -9,7 +9,7 @@ Arpit Verma | Local project guide
 
    For an instant preview, double-click Dashboard.html in File Explorer.
    The interactive dashboard works offline with the bundled results.
-   The Streamlit link within the HTML opens the public version.
+   Online dashboard: https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/
 
 2. Run the full analysis in Windows PowerShell
 
@@ -20,13 +20,10 @@ Arpit Verma | Local project guide
    .\.venv\Scripts\python.exe -m pip install -r requirements-analysis.txt
    .\.venv\Scripts\python.exe build.py
    .\.venv\Scripts\python.exe scripts\verify.py
-   .\.venv\Scripts\python.exe scripts\test_streamlit.py
-   .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 
-   Streamlit opens a browser tab. If needed, visit the Local URL printed in
-   your terminal, normally http://localhost:8501. Press Ctrl+C to stop it.
    You can skip the build and test commands to view the supplied results.
-   For macOS/Linux or a terminal with Python active, see README.md.
+   For macOS/Linux or a terminal with Python active, see README.md. The
+   dashboard is static HTML; it does not require Streamlit.
 
 3. Inspect the files
 
@@ -37,7 +34,7 @@ Arpit Verma | Local project guide
    scripts/            Experiment analysis, validation and dashboard code.
    results/            Answers with SQL in answers.csv plus aggregate tables.
    report/             Full PDF report and one-page CFO memo.
-   dashboard/          Aggregate data, HTML template and Streamlit web loader.
+   dashboard/          Aggregate data and the standalone HTML template.
    analysis.duckdb     Generated locally when you run build.py.
 
    In cleaned/delivered_orders.csv, launched=true selects 173,726 deliveries
@@ -47,37 +44,31 @@ Arpit Verma | Local project guide
    the supplied revenue formula. It deducts rider, packaging and store costs.
    Use full precision when aggregating. All currency amounts are in INR.
 
-4. Push the project manually to GitHub
+4. Update the GitHub Pages deployment
 
-   Create a new empty PUBLIC repository at https://github.com/new after the
-   brief unlock. Suggested name: zippto-night-owl. Leave README, license and
-   .gitignore unchecked there. Your folder already contains the project files.
-   Install Git if needed. Run the commands below in the project folder,
-   replacing YOUR_USERNAME with your GitHub username and using your repo name.
+   This project is already in the public repository:
+   https://github.com/arpitverma90/Zippto-Night-Owl-Dashboard
 
-   git init -b main
+   After editing files, review and push your changes from the project folder:
+
    git add .
    git status --short
-   git commit -m "Analyse Zippto night deliveries and fee experiment"
-   git remote add origin https://github.com/YOUR_USERNAME/zippto-night-owl.git
-   git push -u origin main
+   git commit -m "Update static dashboard"
+   git push
 
-   Before committing, review git status. The bundled .gitignore excludes raw
-   data, cleaned rows, ZIPs, local databases and the Python environment.
-   Keep .gitignore in place. Uploading the whole ZIP through a browser would
-   also publish the local data. Use the extracted project and Git instead.
-   A reviewer can run the dashboard with the published aggregates and use
-   build.py to download the original source when the data folder is absent.
-   The optional Publish-GitHub.ps1 is a separate publication shortcut for a
-   fresh extraction. Skip it when following the manual steps above.
+   The GitHub Actions workflow deploys the static site from main. Keep the
+   .gitignore in place: raw data, cleaned orders, ZIP archives and the local
+   database are not required by the dashboard and should not be published.
+   If Pages has not been enabled yet, open repository Settings > Pages and
+   choose GitHub Actions as the build and deployment source.
 
 5. Submission links
 
    Public dashboard
-   https://zippto-night-owl-8w.adorablehill512.chatgpt.site/streamlit
+   https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/
 
    Public report
-   https://zippto-night-owl-8w.adorablehill512.chatgpt.site/Zippto_Report.pdf
+   https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/report/Zippto_Report.pdf
 
-   Once pushed, add your public GitHub repository URL. Open the repository
-   in a signed-out browser window to verify that the files are visible.
+   GitHub repository
+   https://github.com/arpitverma90/Zippto-Night-Owl-Dashboard

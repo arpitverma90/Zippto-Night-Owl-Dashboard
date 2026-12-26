@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) { Invoke-CheckedCommand gh @('auth','login','--hostname
 $owner = & gh api user --jq '.login'
 if ($LASTEXITCODE -ne 0 -or -not $owner) { throw 'Sign in with GitHub CLI first.' }
 Invoke-CheckedCommand git @('init','-b','main')
-Invoke-CheckedCommand git @('add','--','.gitignore','README.md','Publish-GitHub.ps1','requirements.txt','requirements-analysis.txt','build.py','streamlit_app.py','report/*.pdf','dashboard/instant.template','dashboard/metrics.json','dashboard/streamlit.html','scripts/*.py','sql/*.sql','results/*.csv')
+Invoke-CheckedCommand git @('add','--all')
 Invoke-CheckedCommand git @('-c',"user.name=$owner",'-c',"user.email=$owner@users.noreply.github.com",'commit','-m','Analyse night delivery economics and the fee waiver')
 Invoke-CheckedCommand gh @('repo','create',"$owner/$Name",'--public','--source=.','--remote=origin','--push')
 Invoke-CheckedCommand gh @('repo','view',"$owner/$Name",'--json','url,visibility,createdAt')
