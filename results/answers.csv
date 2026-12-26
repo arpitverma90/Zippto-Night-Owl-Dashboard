@@ -1,0 +1,32 @@
+ID,Question,Answer,SQL
+01,Delivered orders across all 16 weeks,delivered_orders=316981,SELECT count(*) AS delivered_orders FROM delivered;
+02,"Net GMV by city since launch, ranked","pos=1, city=Bengaluru, net_gmv_inr=32123771.74 | pos=2, city=Mumbai, net_gmv_inr=29164027.49 | pos=3, city=Gurugram, net_gmv_inr=17017372.66 | pos=4, city=Hyderabad, net_gmv_inr=16815852.52","SELECT rank() OVER (ORDER BY sum(net_gmv) DESC) AS pos,
+       city, sum(net_gmv) AS net_gmv_inr
+FROM post GROUP BY city ORDER BY pos;"
+03,Night share of post-launch orders (%),night_pct=16.8904,"SELECT round(100.0*count(*) FILTER (WHERE band='Night')
+             /count(*),4) AS night_pct FROM post;"
+04,Gross AOV since launch (INR),"band=Night, aov=475.08 | band=Day, aov=575.3","SELECT band,round(avg(gmv),2) AS aov
+FROM post GROUP BY band ORDER BY band DESC;"
+05,On-time deliveries since launch (%),"band=Night, on_time_pct=80.3122 | band=Day, on_time_pct=66.584","SELECT band,round(100*avg(on_time),4) AS on_time_pct
+FROM post GROUP BY band ORDER BY band DESC;"
+06,Contribution per order since launch (INR),"band=Night, cm_per_order=-21.52 | band=Day, cm_per_order=97.17","SELECT band,round(sum(cm)/sum(units),2) AS cm_per_order
+FROM ledger GROUP BY band ORDER BY band DESC;"
+07,Lowest contribution per night order (INR),"city=Hyderabad, cm_per_order=-52.14","SELECT city,round(sum(cm)/sum(units),2) AS cm_per_order
+FROM ledger WHERE band='Night' GROUP BY city
+ORDER BY sum(cm)/sum(units) LIMIT 1;"
+08,Night buyers who ordered at least twice (%),repeat_pct=85.7159,"SELECT round(100.0*count(*) FILTER (WHERE n>=2)
+             /count(*),4) AS repeat_pct
+FROM night_users WHERE n>0;"
+09,Refunded GMV as a share of gross GMV (%),"band=Night, refund_pct=2.7188 | band=Day, refund_pct=1.8104","SELECT band,round(100*sum(refund)/sum(gmv),4) AS refund_pct
+FROM post GROUP BY band ORDER BY band DESC;"
+10,Duplicate rows removed across all statuses,duplicates=3702,"SELECT count(*)-count(DISTINCT order_id) AS duplicates
+FROM raw_orders;"
+11,UTC timestamps in the untouched file,utc_rows=102224,"SELECT count(*) AS utc_rows FROM raw_orders
+WHERE ends_with(created_at,'Z');"
+12,Night orders per assigned user and relative lift,"free_delivery=0.746706, control=0.650129, lift_pct=14.855","WITH rates AS (
+ SELECT avg(n) FILTER (WHERE arm='free_delivery') AS f,
+        avg(n) FILTER (WHERE arm='control') AS c
+ FROM night_users
+)
+SELECT round(f,6) AS free_delivery,round(c,6) AS control,
+       round(100*(f/c-1),4) AS lift_pct FROM rates;"

@@ -1,0 +1,31 @@
+test,affected
+01 raw events,340249
+02 raw UTC,102224
+03 UTC source disagreement,0
+04 date moves,10423
+05 band moves,17710
+06 launch moves,201
+07 raw city corrections,102359
+08 exact duplicates,1133
+09 duplicate IDs beyond first,3702
+10 conflicting IDs,0
+11 unique events,336547
+12 raw test,917
+13 unique tests,900
+14 real events,335647
+15 real cancellations,8661
+16 real refunds,10005
+17 unlinked or invalid refunds,0
+18 clean delivered,316981
+19 post-launch,173726
+20 incomplete or invalid sale,0
+21 dimension mismatch,0
+22 wrong fee,0
+23 invalid night,0
+24 store nights,896
+25 zero-volume nights,0
+26 raw missing delivered time,18921
+27 raw missing promo,280899
+28 unexplained discounts,0
+29 invalid assignments,0
+30 outside observation window,0

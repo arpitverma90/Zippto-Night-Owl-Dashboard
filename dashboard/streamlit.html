@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zippto · Night Owl | Streamlit</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
+<style>body{margin:0;font:16px system-ui;color:#112744}aside{display:flex;gap:20px;justify-content:center;padding:12px;background:#12263f;color:white;font-size:14px}aside a{color:#a2f5db}#root{height:calc(100vh - 52px)}#load{padding:40px;text-align:center}</style>
+</head><body><aside>Streamlit in your browser <a href="index.html">Open instant dashboard</a></aside>
+<div id="root"><div id="load">Starting Python and Streamlit. The first visit can take a minute.</div></div>
+<script type="module">
+try{
+const {mount}=await import("https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js");
+const files=await Promise.all(["streamlit_app.py","metrics.json"].map(async name=>{const r=await fetch(name);if(!r.ok)throw Error(name);return await r.text()}));
+mount({entrypoint:"streamlit_app.py",files:{"streamlit_app.py":files[0],"dashboard/metrics.json":files[1]},streamlitConfig:{"theme.primaryColor":"#007c71","client.toolbarMode":"viewer"}},document.getElementById("root"));
+}catch(e){document.getElementById('root').innerHTML='<div id="load">Streamlit could not load here. <a href="index.html">Use the instant dashboard</a> for the same results.</div>'}
+</script></body></html>

@@ -1,0 +1,83 @@
+ZIPPTO NIGHT OWL
+Arpit Verma | Local project guide
+
+1. Open the project
+
+   Use Extract All on the ZIP. In VS Code, choose File > Open Folder and
+   select Zippto_Night_Owl, the folder containing build.py and this file.
+   Open the integrated terminal in that folder.
+
+   For an instant preview, double-click Dashboard.html in File Explorer.
+   The interactive dashboard works offline with the bundled results.
+   The Streamlit link within the HTML opens the public version.
+
+2. Run the full analysis in Windows PowerShell
+
+   Install 64-bit Python 3.12 with the Windows Python launcher if needed.
+   Copy these commands one line at a time. The first install needs internet.
+
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-analysis.txt
+   .\.venv\Scripts\python.exe build.py
+   .\.venv\Scripts\python.exe scripts\verify.py
+   .\.venv\Scripts\python.exe scripts\test_streamlit.py
+   .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
+
+   Streamlit opens a browser tab. If needed, visit the Local URL printed in
+   your terminal, normally http://localhost:8501. Press Ctrl+C to stop it.
+   You can skip the build and test commands to view the supplied results.
+   For macOS/Linux or a terminal with Python active, see README.md.
+
+3. Inspect the files
+
+   data/               All 9 original files, including questions.md.
+   original_dataset/   The unchanged v1.1 ZIP from the assignment.
+   cleaned/            316,981 delivered orders with refunds and costs.
+   sql/                Model, 12 answers, economics, user outcomes and audit.
+   scripts/            Experiment analysis, validation and dashboard code.
+   results/            Answers with SQL in answers.csv plus aggregate tables.
+   report/             Full PDF report and one-page CFO memo.
+   dashboard/          Aggregate data, HTML template and Streamlit web loader.
+   analysis.duckdb     Generated locally when you run build.py.
+
+   In cleaned/delivered_orders.csv, launched=true selects 173,726 deliveries
+   from 28 September onward. Filter band=Night to see 29,343 night orders.
+   Week 1 starts on launch day. Values -7 through 0 are pre-launch weeks.
+   Refund is positive. Net GMV equals GMV minus refund. The cm column follows
+   the supplied revenue formula. It deducts rider, packaging and store costs.
+   Use full precision when aggregating. All currency amounts are in INR.
+
+4. Push the project manually to GitHub
+
+   Create a new empty PUBLIC repository at https://github.com/new after the
+   brief unlock. Suggested name: zippto-night-owl. Leave README, license and
+   .gitignore unchecked there. Your folder already contains the project files.
+   Install Git if needed. Run the commands below in the project folder,
+   replacing YOUR_USERNAME with your GitHub username and using your repo name.
+
+   git init -b main
+   git add .
+   git status --short
+   git commit -m "Analyse Zippto night deliveries and fee experiment"
+   git remote add origin https://github.com/YOUR_USERNAME/zippto-night-owl.git
+   git push -u origin main
+
+   Before committing, review git status. The bundled .gitignore excludes raw
+   data, cleaned rows, ZIPs, local databases and the Python environment.
+   Keep .gitignore in place. Uploading the whole ZIP through a browser would
+   also publish the local data. Use the extracted project and Git instead.
+   A reviewer can run the dashboard with the published aggregates and use
+   build.py to download the original source when the data folder is absent.
+   The optional Publish-GitHub.ps1 is a separate publication shortcut for a
+   fresh extraction. Skip it when following the manual steps above.
+
+5. Submission links
+
+   Public dashboard
+   https://zippto-night-owl-8w.adorablehill512.chatgpt.site/streamlit
+
+   Public report
+   https://zippto-night-owl-8w.adorablehill512.chatgpt.site/Zippto_Report.pdf
+
+   Once pushed, add your public GitHub repository URL. Open the repository
+   in a signed-out browser window to verify that the files are visible.

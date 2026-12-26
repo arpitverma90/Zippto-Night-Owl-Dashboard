@@ -1,0 +1,12 @@
+/data
+*.zip
+*.duckdb*
+/streamlit_app.py
+__pycache__/
+.venv/
+.env
+.DS_Store
+/original_dataset/
+/cleaned/
+/.streamlit/secrets.toml
+*.log
