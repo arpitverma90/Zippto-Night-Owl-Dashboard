@@ -33,7 +33,7 @@ Arpit Verma | Local project guide
    sql/                Model, 12 answers, economics, user outcomes and audit.
    scripts/            Experiment analysis, validation and dashboard code.
    results/            Answers with SQL in answers.csv plus aggregate tables.
-   report/             Full PDF report and one-page CFO memo.
+   report/             Detailed report, presentation, original analysis and CFO memo.
    dashboard/          Aggregate data and the standalone HTML template.
    analysis.duckdb     Generated locally when you run build.py.
 
@@ -67,7 +67,13 @@ Arpit Verma | Local project guide
    Public dashboard
    https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/
 
-   Public report
+   Detailed project report
+   https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/report/Zippto_Detailed_Project_Report.pdf
+
+   Project presentation
+   https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/report/Zippto_Project_Presentation.pptx
+
+   Original analysis report
    https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/report/Zippto_Report.pdf
 
    GitHub repository

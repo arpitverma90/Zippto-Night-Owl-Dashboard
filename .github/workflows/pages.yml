@@ -24,9 +24,11 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
-          mkdir -p _site/report _site/results _site/sql
+          mkdir -p _site/report/assets _site/results _site/sql
           cp index.html Dashboard.html _site/
           cp report/Zippto_Report.pdf report/Zippto_CFO_Memo.pdf _site/report/
+          cp report/Zippto_Detailed_Project_Report.pdf report/Zippto_Project_Presentation.pptx _site/report/
+          cp report/assets/dashboard-overview.png report/assets/dashboard-breakdown.png report/assets/dashboard-store-breakdown.png _site/report/assets/
           cp results/answers.csv _site/results/
           cp sql/02_answers.sql _site/sql/
       - name: Upload GitHub Pages artifact

@@ -2,7 +2,7 @@
 
 **Arpit Verma · India AI Open · Round 2 · Data Analyst**
 
-[GitHub Pages dashboard](https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/) · [GitHub repository](https://github.com/arpitverma90/Zippto-Night-Owl-Dashboard) · [Report](report/Zippto_Report.pdf) · [One-page CFO memo](report/Zippto_CFO_Memo.pdf) · [12 answers with SQL](results/answers.csv)
+[GitHub Pages dashboard](https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/) · [GitHub repository](https://github.com/arpitverma90/Zippto-Night-Owl-Dashboard) · [Detailed project report](report/Zippto_Detailed_Project_Report.pdf) · [Presentation](report/Zippto_Project_Presentation.pptx) · [Original analysis report](report/Zippto_Report.pdf) · [One-page CFO memo](report/Zippto_CFO_Memo.pdf) · [12 answers with SQL](results/answers.csv)
 
 ## Decision
 
@@ -29,6 +29,16 @@ Open **Dashboard.html** for an interactive offline dashboard. The supplied ZIP a
 
 The static dashboard is published at [GitHub Pages](https://arpitverma90.github.io/Zippto-Night-Owl-Dashboard/). It opens `Dashboard.html`, an interactive, dark-mode page with the aggregate data embedded. No Streamlit runtime or server is used. To preview it locally, open `Dashboard.html` in a browser. City, band, launch week and experiment group filters recalculate repeat within each selection. Choose Stores to inspect a city, or Hours to see placement times.
 
+### Dashboard snapshots
+
+<p>
+  <img src="report/assets/dashboard-overview.png" alt="Night Owl dashboard overview with all-city KPIs and economics" width="49%">
+  <img src="report/assets/dashboard-breakdown.png" alt="Dashboard filtered to Hyderabad with recalculated KPI cards" width="49%">
+</p>
+<p align="center">
+  <img src="report/assets/dashboard-store-breakdown.png" alt="Hyderabad store-level contribution and operations table" width="90%">
+</p>
+
 ## Rebuild and verify
 
 ```bash
@@ -37,7 +47,7 @@ python build.py
 python scripts/verify.py
 ```
 
-The build first uses the files in `data/`, then the bundled archive when needed. If neither is available, it downloads the [original v1.1 archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) and checks its SHA-256 digest. If offline, place the original archive at `source.zip` or extract it into `data/` first. Existing extracted files are used directly. Ignore raw files and the local DuckDB database in version control. The build regenerates SQL outputs, tests and dashboard data. The PDF files are the reviewed write-up for v1.1.
+The build first uses the files in `data/`, then the bundled archive when needed. If neither is available, it downloads the [original v1.1 archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) and checks its SHA-256 digest. If offline, place the original archive at `source.zip` or extract it into `data/` first. Existing extracted files are used directly. Ignore raw files and the local DuckDB database in version control. The build regenerates SQL outputs, tests and dashboard data. The original reviewed report is unchanged; the detailed project report adds a decision brief and dashboard appendix, and the presentation summarizes the findings.
 
 | Path | Contents |
 |---|---|
@@ -49,7 +59,7 @@ The build first uses the files in `data/`, then the bundled archive when needed.
 | [scripts/experiment.py](scripts/experiment.py) | Balance, customer-level tests, ratio intervals, time contrasts and policy scenarios |
 | [scripts/verify.py](scripts/verify.py) | Independent replay of all twelve answers in Pandas |
 | [results](results) | Aggregate output tables and diagnostics, including the exact SQL alongside each answer |
-| [report](report) | CFO memo and analysis, including AI judgement and validation on page 7 |
+| [report](report) | Detailed project report, presentation, original analysis and CFO memo |
 | [Dashboard.html](Dashboard.html) | Standalone interactive dashboard published with GitHub Pages |
 
 ## Conventions and checks
